@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="pt-br" dir="ltr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gerenciar Produtos</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/produtos.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="assets/js/segurancaadm.js"></script>
+
+
+    <style>
+    #sideMenu {
+        position: fixed;
+        top: 0;
+        right: -250px;
+        width: 250px;
+        height: 100%;
+        background-color: #222;
+        color: #f0f0f0;
+        box-shadow: -3px 0 8px rgba(0, 0, 0, 0.6);
+        transition: right 0.3s ease, opacity 0.3s ease;
+        padding: 30px 25px;
+        font-family: 'Poppins', sans-serif;
+        z-index: 1000;
+        opacity: 0;
+        pointer-events: none;
+        display: flex;
+        flex-direction: column;
+    }
+
+    #sideMenu.active {
+        right: 0;
+        opacity: 1;
+        pointer-events: auto;
+    }
+
+    #sideMenu .closeBtn {
+        font-size: 28px;
+        font-weight: 700;
+        cursor: pointer;
+        text-align: right;
+        margin-bottom: 40px;
+        color: #f0f0f0;
+        user-select: none;
+        transition: color 0.2s ease;
+    }
+
+    #sideMenu .closeBtn:hover {
+        color: #ff4d4d;
+    }
+
+    #sideMenu ul {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        flex-grow: 1;
+        display: flex;
+        flex-direction: column;
+        gap: 25px;
+    }
+
+    #sideMenu ul li a {
+        color: #f0f0f0;
+        text-decoration: none;
+        padding: 10px 15px;
+        border-radius: 8px;
+        display: block;
+        transition: color 0.3s ease, background-color 0.3s ease;
+    }
+
+    #sideMenu ul li a:hover {
+        background-color: #444;
+        color: #ff4d4d;
+    }
+
+    .avatarheader img {
+        cursor: pointer;
+    }
+</style>
+</head>
+
+<body>
+    <header>
+        <img class="logo" src="assets/img/Ariel.png"> <!-- Logo -->
+        <form>
+            <input class="input-header" type="text" placeholder="Buscar na AutoPrime">
+            <button class="header-btninput" type="submit" style="padding:8px; border:none; cursor:pointer;">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="white" viewBox="0 0 16 16">
+                    <path
+                        d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001l3.85 3.85a1 1 0 0 0 
+                    1.415-1.414l-3.85-3.85zm-5.242.656a5 
+                    5 0 1 1 0-10 5 5 0 0 1 0 10z" />
+                </svg>
+            </button>
+        </form>
+
+        <a class="avatarheader" href="#" id="avatarToggle"><img src="assets/img/login 3.png" alt="Avatar"></a>
+    </header>
+
+    <section class="banner">
+        <img src="assets/img/PONTEIRAS DE 1.png" alt="">
+    </section>
+
+    <section class="main">
+        <h1>Gerenciar Produtos</h1>
+        <div class="cards-container">
+
+            <div class="usuario">
+                <div class="icone">
+                    <i class="fa-solid fa-user"></i>
+                </div>
+                <div class="info">
+                    <p>usuario@gmail.com</p>
+                    <h2 class="criado-em">Criado em: 22/09/2025</h2>
+                </div>
+            </div>
+
+            <div class="informacoes">
+                <div class="usuarios">
+                    <div class="info-titulo">
+                        <i class="fa-solid fa-user"></i>
+                        <p>Usuários</p>
+                    </div>
+                    <div class="info-segmento-usuarios">
+                        <p class="numero-info">500</p>
+                        <a class="gerenciar" href="usuarios.html">Gerenciar</a>
+                    </div>
+                </div>
+
+                <div class="usuarios">
+                    <div class="info-titulo">
+                        <i class="fa-solid fa-cart-shopping"></i>
+                        <p>Vendas</p>
+                    </div>
+                    <div class="info-segmento-vendas">
+                        <p class="numero-info">400.000</p>
+                        <a class="gerenciar" href="vendas.html">Gerenciar</a>
+                    </div>
+                </div>
+
+                <div class="usuarios">
+                    <div class="info-titulo">
+                        <i class="fa-solid fa-bag-shopping"></i>
+                        <p>Produtos</p>
+                    </div>
+                    <div class="info-segmento-produtos">
+                        <p class="numero-info">50.000</p>
+                        <a class="gerenciar" href="produtos.html">Gerenciar</a>
+                    </div>
+                </div>
+
+                <div class="usuarios">
+                    <div class="info-titulo">
+                        <i class="fa-solid fa-dollar-sign"></i>
+                        <p>Cashback</p>
+                    </div>
+                    <div class="info-segmento-cashback">
+                        <p class="numero-info">R$600,00</p>
+                        <a class="gerenciar" href="cashback.html">Gerenciar</a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="botoes">
+            <a href="usuarios.html" class="botao-gerenciar"><i class="fa-solid fa-user"></i>Gerenciar Usuários</a>
+            <a href="vendas.html" class="botao-gerenciar"><i class="fa-solid fa-cart-shopping"></i>Gerenciar Vendas</a>
+            <a href="produtos.html" class="botao-gerenciar"><i class="fa-solid fa-bag-shopping"></i>Gerenciar Produtos</a>
+            <a href="cashback.html" class="botao-gerenciar"><i class="fa-solid fa-dollar-sign"></i>Gerenciar Cashback</a>
+        </div>
+
+        <div class="container-produtos">
+            <h2 class="titulo-1">Produtos cadastrados</h2>
+            <div class="div-produtos" id="meusprodutos"></div>
+        </div>
+    </section>
+
+    <script>
+        // Função para listar produtos
+        async function listarProdutos() {
+            const token = localStorage.getItem("token"); // Pega token do localStorage
+            const myHeaders = new Headers();
+            myHeaders.append("Content-Type", "application/json");
+
+            if (token) {
+                myHeaders.append("Authorization", `Bearer ${token}`);
+            }
+
+            try {
+                const response = await fetch("http://192.168.1.123:5000/produtos", {
+                    method: "GET",
+                    headers: myHeaders
+                });
+
+                if (!response.ok) throw new Error("Erro ao buscar produtos");
+
+                const result = await response.json();
+
+                // Ajuste dependendo da sua API:
+                // const produtos = result.produtos; // se API retornar { produtos: [...] }
+                const produtos = result; // se API retornar array direto
+
+                const container = document.getElementById("meusprodutos");
+                container.innerHTML = "";
+
+                let produtosHTML = "";
+                produtos.forEach(produto => {
+                    produtosHTML += `
+                        <div class="produto">
+                            <img src="http://192.168.1.123:5000/static/imagens/${produto.imagem}" alt="">
+                            <div class="info-produto">
+                                <p class="ponteira-titulo">${produto.nome}</p>
+                                <div class="info-preco">
+                                    <p class="preco-titulo">Preço:</p>
+                                    <p class="preco">${produto.preco}</p>
+                                </div>
+                                <hr>
+                                <div class="container-informacoes-ponteira">
+                                    <div class="marca">${produto.marca}</div>
+                                    <div class="acabamento">${produto.acabamento}</div>
+                                </div>
+                                <div class="container-botoes-delete-edit">
+                                    <button class="btnexcluir-produto" data-id="${produto.id}">
+                                        <i class="fa-solid fa-trash"></i>
+                                    </button>
+                                    <a href="editarproduto.html?id=${produto.id}" class="botao-editar">
+                                        Editar <i class="fa-solid fa-pen-to-square"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                });
+
+                container.innerHTML = produtosHTML;
+
+            } catch (error) {
+                console.error("Erro ao listar produtos:", error);
+                Swal.fire({
+                    icon: "error",
+                    title: "Erro ao carregar produtos",
+                    text: error.message,
+                    confirmButtonText: "OK"
+                });
+            }
+        }
+
+        // Chama a função ao carregar o DOM
+        document.addEventListener("DOMContentLoaded", () => {
+            listarProdutos();
+        });
+
+        // Evento para excluir produtos
+        document.addEventListener("click", async (e) => {
+            if (!e.target.closest(".btnexcluir-produto")) return;
+
+            const button = e.target.closest(".btnexcluir-produto");
+            const produtoId = button.dataset.id;
+            const divProduto = button.closest(".produto");
+
+            const confirmacao = await Swal.fire({
+                title: "Tem certeza?",
+                text: "Essa ação não poderá ser desfeita!",
+                icon: "warning",
+                showCancelButton: true,
+                confirmButtonColor: "#d33",
+                cancelButtonColor: "#3085d6",
+                confirmButtonText: "Sim, excluir!",
+                cancelButtonText: "Cancelar"
+            });
+
+            if (!confirmacao.isConfirmed) return;
+
+            try {
+                Swal.fire({
+                    title: 'Excluindo produto...',
+                    allowOutsideClick: false,
+                    allowEscapeKey: false,
+                    didOpen: () => Swal.showLoading()
+                });
+
+                const response = await fetch(`http://192.168.1.123:5000/produto/${produtoId}`, {
+                    method: "DELETE",
+                    headers: {
+                        "Content-Type": "application/json",
+                        "Authorization": `Bearer ${localStorage.getItem("token")}`
+                    }
+                });
+
+                const result = await response.json();
+                Swal.close();
+
+                if (response.ok) {
+                    await Swal.fire({
+                        icon: "success",
+                        title: "Produto excluído!",
+                        text: result.mensagem || "O produto foi removido com sucesso.",
+                        confirmButtonText: "OK",
+                        confirmButtonColor: "#3085d6"
+                    });
+                    divProduto.remove();
+                } else {
+                    await Swal.fire({
+                        icon: "error",
+                        title: "Erro!",
+                        text: result.error || "Erro ao excluir produto",
+                        confirmButtonText: "OK",
+                        confirmButtonColor: "#3085d6"
+                    });
+                }
+            } catch (err) {
+                Swal.close();
+                console.error(err);
+                Swal.fire({
+                    icon: "error",
+                    title: "Erro de conexão",
+                    text: "Não foi possível conectar ao servidor.",
+                    confirmButtonText: "OK",
+                    confirmButtonColor: "#3085d6"
+                });
+            }
+        });
+    </script>
+
+
+
+    <nav id="sideMenu">
+        <div class="closeBtn" id="menuClose">&times;</div>
+        <ul>
+            <li><a href="#">Minha Conta</a></li>
+            <li><a href="#" id="logoutBtn">Logout</a></li>
+        </ul>
+    </nav>
+<!-- Menu lateral JS -->
+<script>
+    const avatarToggle = document.getElementById('avatarToggle');
+    const sideMenu = document.getElementById('sideMenu');
+    const menuClose = document.getElementById('menuClose');
+    const logoutBtn = document.getElementById('logoutBtn');
+
+    // Abre o menu ao clicar no avatar
+    avatarToggle.addEventListener('click', function (e) {
+        e.preventDefault();
+        sideMenu.classList.add('active');
+    });
+
+    // Fecha o menu ao clicar no X
+    menuClose.addEventListener('click', function () {
+        sideMenu.classList.remove('active');
+    });
+
+    // Logout
+    logoutBtn.addEventListener('click', function (e) {
+        e.preventDefault();
+        localStorage.clear();
+        Swal.fire({
+            icon: 'success',
+            title: 'Logout realizado!',
+            text: 'Você será redirecionado para a página de login.',
+            confirmButtonText: 'Ok'
+        }).then(() => {
+            window.location.href = 'login.html';
+        });
+    });
+</script>
+</body>
+
+</html>

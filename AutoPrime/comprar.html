@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="pt-br" dir="ltr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Comprar</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/comprar.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="assets/js/segurancaadm.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+
+    <style>
+    #sideMenu {
+        position: fixed;
+        top: 0;
+        right: -250px;
+        width: 250px;
+        height: 100%;
+        background-color: #222;
+        color: #f0f0f0;
+        box-shadow: -3px 0 8px rgba(0, 0, 0, 0.6);
+        transition: right 0.3s ease, opacity 0.3s ease;
+        padding: 30px 25px;
+        font-family: 'Poppins', sans-serif;
+        z-index: 1000;
+        opacity: 0;
+        pointer-events: none;
+        display: flex;
+        flex-direction: column;
+    }
+
+    #sideMenu.active {
+        right: 0;
+        opacity: 1;
+        pointer-events: auto;
+    }
+
+    #sideMenu .closeBtn {
+        font-size: 28px;
+        font-weight: 700;
+        cursor: pointer;
+        text-align: right;
+        margin-bottom: 40px;
+        color: #f0f0f0;
+        user-select: none;
+        transition: color 0.2s ease;
+    }
+
+    #sideMenu .closeBtn:hover {
+        color: #ff4d4d;
+    }
+
+    #sideMenu ul {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        flex-grow: 1;
+        display: flex;
+        flex-direction: column;
+        gap: 25px;
+    }
+
+    #sideMenu ul li a {
+        color: #f0f0f0;
+        text-decoration: none;
+        padding: 10px 15px;
+        border-radius: 8px;
+        display: block;
+        transition: color 0.3s ease, background-color 0.3s ease;
+    }
+
+    #sideMenu ul li a:hover {
+        background-color: #444;
+        color: #ff4d4d;
+    }
+
+    .avatarheader img {
+        cursor: pointer;
+    }
+</style>
+</head>
+
+<body>
+    <header>
+        <img class="logo" src="assets/img/Ariel.png"> <!-- Logo -->
+        <form>
+            <input class="input-header" type="text" placeholder="Buscar na AutoPrime"> <!-- Campo de busca -->
+            <button class="header-btninput" type="submit" style="padding:8px; border:none; cursor:pointer;">
+                <!-- Ícone de lupa -->
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="white" viewBox="0 0 16 16">
+                    <path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001l3.85 3.85a1 1 0 0 0 
+                    1.415-1.414l-3.85-3.85zm-5.242.656a5 
+                    5 0 1 1 0-10 5 5 0 0 1 0 10z" />
+                </svg>
+            </button>
+        </form>
+
+        <a class="avatarheader" href="#" id="avatarToggle"><img src="assets/img/login 3.png" alt="Avatar"></a> <!-- Avatar clicável -->
+    </header>
+
+
+    
+    <main>
+
+        <section class="compra-1">
+
+            <div class="imagem">
+                <img src="assets/img/ponta 9.png" alt="">
+            </div>
+
+            <div class="compra-2">
+
+                <div class="descricao">
+
+                    <h1>Ponteira de Escapamento Tracker 1.2 Turbo - Ponteira de Bocal Único</h1>
+
+                    <h2 class="preco"><span class="sifrao">R$</span> <span class="dinhero">69,69</span></h2>
+
+                </div>
+
+                <div class="vendendo">
+
+                    <p class="vendido-por">Vendidor por:</p>
+
+                    <p class="samuel-silva">Samuel Silva</p>
+                
+                </div>
+
+                <div class="categoria">
+
+                    <div class="acabamento">
+
+                        <h3 class="acabamento-titulo">Acabamento:</h3>
+
+                        <div class="opcoes">
+
+                            <div class="troco">Aço Preto</div>
+
+                            <div class="troco">Inox Polido</div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="qtd">
+
+                        <h3 class="titulo-qtd">Quantidade:</h3>
+
+                        <div class="quantidade">
+
+                            <button class="add"><i class="fa-solid fa-plus"></i></button>
+
+                            <div class="numero">5</div>
+
+
+                            <button class="menos"><i class="fa-solid fa-minus"></i></button>
+
+                        </div>
+
+                        <button class="botao-compra"><i class="fa-solid fa-plus"></i>Adicionar ao carrinho</button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <section class="detalhes">
+
+            <div class="imagens-e-vendedor">
+
+                <div class="imagens">
+
+                    <div class="imagem-menor-azul"><img src="assets/img/ponta 9.png" alt=""></div>
+
+                    <div class="imagem-menor"><img src="assets/img/ponta 9.png" alt=""></div>
+
+                    <div class="imagem-menor"><img src="assets/img/ponta 9.png" alt=""></div>
+
+                    <div class="imagem-menor"><img src="assets/img/ponta 9.png" alt=""></div>
+
+                </div>
+
+                <div class="vendedor-linha">
+
+                    <div class="vendedor-detalhes">
+
+                        <div class="icone">
+                            <i class="fa-solid fa-user"></i>
+                        </div>
+                        <div class="separacao-nome-info">
+                            <div class="nome">
+                                <p>Samuel Silva</p>
+                            </div>
+                            <div class="info-vendedor">
+                                <p class="criado-em"><span class="negrito">Criado em: </span>10/07/2024</p>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="descricao">
+
+                <hr>
+
+                <h2 class="descricao-titulo">Descrição</h2>
+
+                <p class="descricao-1">Com a Ponteira de Escapamento para Tracker seu carro ganha mais robustez e estilo, garantindo um
+                visual único e exclusivo.
+                Fabricada pela Soamer Ponteiras Automotivas, a Ponteira para a Tracker é um acessório para ser
+                acoplado ao final do escapamento, e foi projetada exclusivamente para esse modelo de carro.</p>
+                <br>
+                <p class="descricao-2">É produzida em AÇO INOX 304 com espessura de 1,2mm. Com acabamento Polido (cromado) ou Black Piano
+                (preto brilhante), com a opção de bocal único e bocal duplo.</p>
+                <br>
+                <p class="descricao-3">Marca: Soamer
+                Aplicação: Chevrolet Tracker
+                <br>
+                Motor: 1.2 Turbo
+                <br>
+                Ano: 2020-2021-2022-2023-2024-2025
+                <br>
+                Referência: SO-GM23
+                <br>
+                Bocal: Ø 76,2 mm
+                <br>
+                Dimensões: 8 X 8 X 30 cm</p>
+                <br>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <nav id="sideMenu">
+        <div class="closeBtn" id="menuClose">&times;</div>
+        <ul>
+            <li><a href="#">Minha Conta</a></li>
+            <li><a href="#" id="logoutBtn">Logout</a></li>
+        </ul>
+    </nav>
+<!-- Menu lateral JS -->
+<script>
+    const avatarToggle = document.getElementById('avatarToggle');
+    const sideMenu = document.getElementById('sideMenu');
+    const menuClose = document.getElementById('menuClose');
+    const logoutBtn = document.getElementById('logoutBtn');
+
+    // Abre o menu ao clicar no avatar
+    avatarToggle.addEventListener('click', function (e) {
+        e.preventDefault();
+        sideMenu.classList.add('active');
+    });
+
+    // Fecha o menu ao clicar no X
+    menuClose.addEventListener('click', function () {
+        sideMenu.classList.remove('active');
+    });
+
+    // Logout
+    logoutBtn.addEventListener('click', function (e) {
+        e.preventDefault();
+        localStorage.clear();
+        Swal.fire({
+            icon: 'success',
+            title: 'Logout realizado!',
+            text: 'Você será redirecionado para a página de login.',
+            confirmButtonText: 'Ok'
+        }).then(() => {
+            window.location.href = 'login.html';
+        });
+    });
+</script>
+
+</body>
+
+</html>

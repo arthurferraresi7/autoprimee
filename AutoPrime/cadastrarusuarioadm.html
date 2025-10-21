@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="pt-br" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script> <!-- jQuery IMPORTADO -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <title>Cadastro AutoPrime</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="assets/js/segurancaadm.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+
+  <style>
+    .password-container {
+      position: relative;
+      width: 100%;
+    }
+    .toggle-password {
+      position: absolute;
+      top: 20px;
+      right: 32px;
+      transform: translateY(-50%);
+      cursor: pointer;
+      width: 22px;
+      height: 22px;
+      fill: #555;
+    }
+  </style>
+
+  <style>
+    #sideMenu {
+        position: fixed;
+        top: 0;
+        right: -250px;
+        width: 250px;
+        height: 100%;
+        background-color: #222;
+        color: #f0f0f0;
+        box-shadow: -3px 0 8px rgba(0, 0, 0, 0.6);
+        transition: right 0.3s ease, opacity 0.3s ease;
+        padding: 30px 25px;
+        font-family: 'Poppins', sans-serif;
+        z-index: 1000;
+        opacity: 0;
+        pointer-events: none;
+        display: flex;
+        flex-direction: column;
+    }
+
+    #sideMenu.active {
+        right: 0;
+        opacity: 1;
+        pointer-events: auto;
+    }
+
+    #sideMenu .closeBtn {
+        font-size: 28px;
+        font-weight: 700;
+        cursor: pointer;
+        text-align: right;
+        margin-bottom: 40px;
+        color: #f0f0f0;
+        user-select: none;
+        transition: color 0.2s ease;
+    }
+
+    #sideMenu .closeBtn:hover {
+        color: #ff4d4d;
+    }
+
+    #sideMenu ul {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        flex-grow: 1;
+        display: flex;
+        flex-direction: column;
+        gap: 25px;
+    }
+
+    #sideMenu ul li a {
+        color: #f0f0f0;
+        text-decoration: none;
+        padding: 10px 15px;
+        border-radius: 8px;
+        display: block;
+        transition: color 0.3s ease, background-color 0.3s ease;
+    }
+
+    #sideMenu ul li a:hover {
+        background-color: #444;
+        color: #ff4d4d;
+    }
+
+    .avatarheader img {
+        cursor: pointer;
+    }
+</style>
+</head>
+<body class="body-cadastro">
+
+  <div class="div-mae-cadastro">
+    <div>
+      <img class="logo-cadastro" src="assets/img/Ariel.png" alt="Logo AutoPrime">
+
+      <h2 class="frase-cadastro">Qualidade, design e robustez</h2>
+      <h2 class="frase2-cadastro">que transformam seu carro em<br>uma máquina única.</h2>
+    </div>
+
+    <div>
+      <div class="card-cadastro center">
+        <h1 class="tit-cadastro">Cadastre-se</h1>
+        <!-- ID adicionado -->
+        <form id="formcadastro">
+          <input id="nome" class="input-cadastro" type="text" name="nome" placeholder="Nome" required>
+          <input id="email" class="input-cadastro" type="email" name="email" placeholder="Email" required>
+
+          <select id="cargo" class="input-cadastro" style="width: 329px;" name="cargo" required>
+            <option value="" disabled selected>Cargo</option>
+            <option value="cliente">Cliente</option>
+            <option value="vendedor">Vendedor</option>
+          </select>
+
+          <div class="password-container">
+            <input class="input-cadastro" type="password" id="senha" name="senha" placeholder="Senha" required>
+            <svg class="toggle-password" onclick="togglePassword()" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+              <path d="M12 5C7 5 2.73 8.11 1 12c1.73 3.89 6 7 11 7s9.27-3.11 11-7c-1.73-3.89-6-7-11-7zm0 12a5 5 0 1 1 0-10 5 5 0 0 1 0 10zm0-8a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/>
+            </svg>
+          </div>
+
+          <p class="p-cadastro">Ao continuar você concorda com nossos<br>
+            <a href="politicaprivada.html" style="color: #008CFF;">Termos de Política e Privacidade</a>
+          </p>
+
+          <button id="btn-cadastro" class="btn-cadastro" type="submit">Cadastre-se</button>
+        </form>
+      </div>
+
+      <p class="sub-p">Já tem uma conta? 
+        <a style="font-weight: 700; color: white;" href="login.html">Faça Login</a>
+      </p>
+    </div>
+  </div>
+
+
+
+  <script>
+    function togglePassword() {
+      const senhaInput = document.getElementById("senha");
+      const icon = document.querySelector(".toggle-password");
+
+      if (senhaInput.type === "password") {
+        senhaInput.type = "text";
+        icon.innerHTML = '<path d="M2.39 1.73L1.11 3l3.1 3.1C2.96 7.09 1.72 9.34 1 12c1.73 3.89 6 7 11 7 2.23 0 4.3-.62 6.05-1.68L20.95 20l1.41-1.41-20-20z"/>';
+      } else {
+        senhaInput.type = "password";
+        icon.innerHTML = '<path d="M12 5C7 5 2.73 8.11 1 12c1.73 3.89 6 7 11 7s9.27-3.11 11-7c-1.73-3.89-6-7-11-7zm0 12a5 5 0 1 1 0-10 5 5 0 0 1 0 10z"/>';
+      }
+    }
+  </script>
+
+  <script>
+    $("#formcadastro").on("submit", function (e) {
+      e.preventDefault();
+
+      let dados = new FormData(this);
+
+      
+
+      $.ajax({
+        url: "http://192.168.1.123:5000/cadastro",
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        data: JSON.stringify({
+          nome: dados.get("nome"),
+          email: dados.get("email"),
+          cargo: dados.get("cargo"),
+          senha: dados.get("senha")
+        }),
+        success: function (retorno) {
+          Swal.fire({
+            title: "CADASTRO REALIZADO!",
+            icon: "success"
+          }).then(() => {
+            window.location.href = "login.html";
+          });
+        },
+        error: function (retorno) {
+          Swal.fire({
+            icon: "error",
+            title: "ERRO",
+            text: retorno.responseJSON?.error || "Ocorreu um erro, tente novamente mais tarde."
+          });
+        }
+      });
+    });
+  </script>
+
+      <nav id="sideMenu">
+        <div class="closeBtn" id="menuClose">&times;</div>
+        <ul>
+            <li><a href="#">Minha Conta</a></li>
+            <li><a href="#" id="logoutBtn">Logout</a></li>
+        </ul>
+    </nav>
+<!-- Menu lateral JS -->
+<script>
+    const avatarToggle = document.getElementById('avatarToggle');
+    const sideMenu = document.getElementById('sideMenu');
+    const menuClose = document.getElementById('menuClose');
+    const logoutBtn = document.getElementById('logoutBtn');
+
+    // Abre o menu ao clicar no avatar
+    avatarToggle.addEventListener('click', function (e) {
+        e.preventDefault();
+        sideMenu.classList.add('active');
+    });
+
+    // Fecha o menu ao clicar no X
+    menuClose.addEventListener('click', function () {
+        sideMenu.classList.remove('active');
+    });
+
+    // Logout
+    logoutBtn.addEventListener('click', function (e) {
+        e.preventDefault();
+        localStorage.clear();
+        Swal.fire({
+            icon: 'success',
+            title: 'Logout realizado!',
+            text: 'Você será redirecionado para a página de login.',
+            confirmButtonText: 'Ok'
+        }).then(() => {
+            window.location.href = 'login.html';
+        });
+    });
+</script>
+</body>
+</html>

@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="pt-br" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="assets/css/style.css">
+    <script src="assets/js/seguranca.js"></script>
+    
+    <title>Editar Produto</title>
+
+    <style>
+        .upload-box {
+            width: 329px;
+            height: 70px;
+            background: #ffffff;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: background .18s;
+            padding: 0;
+            box-sizing: border-box;
+            font-size: 0;
+            margin-left:22px;
+        }
+        .upload-box .upload-icon {
+            width: 48px;
+            height: 48px;
+            display: block;
+            flex-shrink: 0;
+        }
+        input[type="file"] { display: none; }
+    </style>
+</head>
+<body class="body-cadastroproduto">
+
+    <a class="logo-cadastro" href="indexvendedor.html" src="assets/img/Ariel.png" alt="Logo AutoPrime"></a>
+
+    <div class="div-cdtproduto">
+        <h1 class="tit-cadastro">Editar Produto</h1>
+
+        <form id="form-produto">
+            <input style="margin-left: 22px;" id="nome" class="input-cadastro" type="text" name="nome" placeholder="Nome" required>
+            <input style="margin-left: 22px;" id="descricao" class="input-cadastro" type="text" name="descricao" placeholder="Descrição" required>
+            <input style="margin-left: 22px;" id="preco" class="input-cadastro" type="number" step="0.01" name="preco" placeholder="Preço" required>
+            <input style="margin-left: 22px;" id="acabamento" class="input-cadastro" type="text" name="acabamento" placeholder="Acabamento" required>
+
+            <select style="margin-left: 22px; width: 330px;" id="marca" class="input-cadastro" name="marca" required>
+                <option value="" disabled selected>Marca</option>
+                <option value="toyota">Toyota</option>
+                <option value="chevrolet">Chevrolet</option>
+                <option value="ram">RAM</option>
+                <option value="jeep">Jeep</option>
+                <option value="fiat">Fiat</option>
+                <option value="nissan">Nissan</option>
+            </select>
+
+            <!-- Campo oculto para o ID do vendedor -->
+            <input type="hidden" id="id_vendedor" name="id_vendedor" value="1">
+
+            <p style="margin-left: 22px; font-family: Poppins; font-size: 14px; color: #666; font-weight: 500;">Imagens</p>
+            <div class="upload-container">
+                <label for="file-upload" class="upload-box" aria-label="Adicionar imagem">
+                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" class="upload-icon" role="img" aria-hidden="true">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" fill="none" stroke="black" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <polyline points="17 8 12 3 7 8" fill="none" stroke="black" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <line x1="12" y1="3" x2="12" y2="15" fill="none" stroke="black" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </label>
+                <input id="file-upload" type="file" accept="image/*">
+            </div>
+
+            <button id="btn-cadastro" style="margin-left: 111px; margin-top: 13px;" class="btn-cadastro" type="submit">Salvar</button>
+        </form>
+    </div>
+
+    <p style="margin-top: 5px;" class="sub-p">
+        Não vai editar um Produto? 
+        <a style="font-weight: 700; color: white;" href="indexvendedor.html">Voltar</a>
+    </p>
+
+<script>
+    // Captura os parâmetros da URL
+    const { search } = window.location;
+    const params = new URLSearchParams(search);
+
+    const id = params.get('id');  
+    const nome = params.get('nome');  
+    const descricao = params.get('descricao');  
+    const preco = params.get('preco');  
+    const acabamento = params.get('acabamento');  
+    const marca = params.get('marca');  
+
+    if (!id) {
+        Swal.fire({
+            icon: "error",
+            title: "Erro",
+            text: "ID do produto não encontrado na URL.",
+        });
+        throw new Error("ID ausente na URL");
+    }
+
+    // Preenche os campos do formulário
+    $("#nome").val(nome);
+    $("#descricao").val(descricao);
+    $("#preco").val(preco);
+    $("#acabamento").val(acabamento);
+    $("#marca").val(marca);
+
+    // Evento de envio do formulário
+    $("#form-produto").on("submit", function (e) {
+        e.preventDefault();
+
+        let dados = new FormData(this);
+
+        let envia = {
+            nome: dados.get("nome"),
+            descricao: dados.get("descricao"),
+            preco: parseFloat(dados.get("preco")), // garante número
+            acabamento: dados.get("acabamento"),
+            marca: dados.get("marca"),
+            id_vendedor: parseInt(dados.get("id_vendedor"))
+        };
+
+        console.log("Dados enviados:", envia);
+
+        let token = localStorage.getItem("token");
+        if (!token) {
+            Swal.fire({
+                icon: "error",
+                title: "Sem Autenticação",
+                text: "Token não encontrado. Faça login novamente."
+            });
+            return;
+        }
+
+        // Requisição principal (atualização dos dados)
+        $.ajax({
+            method: "PUT",
+            url: "http://192.168.1.123:5000/produto/edit/" + id,
+            data: JSON.stringify(envia),
+            headers: {
+                "Authorization": "Bearer " + token
+            },
+            contentType: "application/json",
+
+            success: function (retorno) {
+                // Após editar dados, envia imagem
+                var form = new FormData();
+                var fileInput = $("#file-upload")[0];
+                if (fileInput && fileInput.files.length > 0) {
+                    form.append("imagem", fileInput.files[0], "produto.jpg");
+                }
+
+                $.ajax({
+                    url: "http://192.168.1.123:5000/produto/imagem/edit/" + id,
+                    method: "PUT",
+                    timeout: 0,
+                    processData: false,
+                    contentType: false,
+                    headers: {
+                        "Authorization": "Bearer " + token
+                    },
+                    data: form
+                }).done(function (response) {
+                    Swal.fire({
+                        title: "DADOS EDITADOS!",
+                        icon: "success",
+                        draggable: true
+                    });
+                }).fail(function (retorno) {
+                    const mensagemErro = retorno.responseJSON?.message || "Erro ao enviar imagem.";
+                    Swal.fire({
+                        icon: "error",
+                        title: "Erro ao enviar imagem",
+                        text: mensagemErro,
+                    });
+                });
+            },
+
+            error: function (retorno) {
+                const mensagemErro = retorno.responseJSON?.message || "Ocorreu um erro ao editar o produto.";
+                console.error("Erro ao editar produto:", retorno);
+                Swal.fire({
+                    icon: "error",
+                    title: "Erro",
+                    text: mensagemErro,
+                });
+            }
+        });
+    });
+</script>
+
+</body>
+</html>
